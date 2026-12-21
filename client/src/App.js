@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import io from 'socket.io-client';
 
-// Connect to your local backend server running on Port 5000
-const socket = io.connect('http://10.195.103.179:5000');function App() {
+// Connect to the backend server on port 5000 (uses current host for LAN support)
+const SERVER_URL =
+  process.env.REACT_APP_SERVER_URL ||
+  `http://${window.location.hostname}:5000`;
+const socket = io.connect(SERVER_URL);
+
+function App() {
   const [username, setUsername] = useState('');
   const [message, setMessage] = useState('');
   const [chatHistory, setChatHistory] = useState([]);
